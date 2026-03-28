@@ -17,6 +17,7 @@ from app.services.user_service import UserService
 
 # ----- Fixtures -----
 
+
 @pytest.fixture
 def mock_user():
     return User(
@@ -79,7 +80,10 @@ async def test_me_invalid_token(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_me_valid_token(
-    client: AsyncClient, mock_user, mock_user_service, authenticated_user,
+    client: AsyncClient,
+    mock_user,
+    mock_user_service,
+    authenticated_user,
 ):
     """Valid token should return user info."""
     app.dependency_overrides[get_current_user] = lambda: authenticated_user

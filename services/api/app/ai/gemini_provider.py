@@ -17,10 +17,12 @@ class GeminiProvider(AIProvider):
     ) -> ChatResponse:
         history = []
         for msg in messages[:-1]:
-            history.append({
-                "role": "user" if msg.role == "user" else "model",
-                "parts": [msg.content],
-            })
+            history.append(
+                {
+                    "role": "user" if msg.role == "user" else "model",
+                    "parts": [msg.content],
+                }
+            )
 
         chat = self._model.start_chat(history=history)
 

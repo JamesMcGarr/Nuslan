@@ -17,6 +17,7 @@ from app.services.user_service import UserService
 
 # ----- Fixtures -----
 
+
 @pytest.fixture
 def mock_user():
     return User(
@@ -67,7 +68,10 @@ async def test_export_unauthenticated(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_export_user_data(
-    client: AsyncClient, mock_user, mock_user_service, authenticated_user,
+    client: AsyncClient,
+    mock_user,
+    mock_user_service,
+    authenticated_user,
 ):
     """Authenticated export should return user data."""
     app.dependency_overrides[get_current_user] = lambda: authenticated_user

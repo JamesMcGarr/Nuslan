@@ -5,7 +5,6 @@ The backend exchanges the authorization code (from mobile) for tokens,
 then creates/verifies an internal session.
 """
 
-
 OAUTH_PROVIDERS = {
     "google": {
         "token_endpoint": "https://oauth2.googleapis.com/token",
