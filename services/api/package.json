@@ -1,0 +1,11 @@
+{
+  "name": "@nuslan/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "ruff check app/ tests/",
+    "lint:fix": "ruff check --fix app/ tests/",
+    "test": "python -m pytest tests/ -v --tb=short",
+    "dev": "uvicorn app.main:app --reload --port 8000"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "nuslan",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:mobile": "cd apps/mobile && npx expo start",
+    "dev:api": "cd services/api && uvicorn app.main:app --reload --port 8000"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
